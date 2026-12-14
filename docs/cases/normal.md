@@ -74,8 +74,8 @@
 
 ![生成完成后的平台发布菜单](../../assets/readme/publish-platforms.png)
 
-标题、正文和 6 张图片同步到小红书发布页面后，可以继续预览、修改，最后自行点击发布。
+标题、正文和 6 张图片同步到所选平台的发布编辑页后，可以继续预览、修改，最后自行点击发布。
 
-![广州攻略已同步到小红书发布页面](../../assets/readme/publish-xiaohongshu.png)
+![广州攻略已同步到所选平台的发布编辑页](../../assets/readme/publish-editor.png)
 
 [回到红鸦开始创作](https://hy.ithinkai.cn)

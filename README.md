@@ -1,6 +1,6 @@
 <h2 align="center">
   <img src="assets/readme/redya-skill-title.svg" alt="红鸦AI-skill" width="240" height="48"><br>
-  输入主题、图文、文章或视频，生成小红书图文与 Live 实况图文
+  输入主题、文章或视频链接，生成图文与 Live 实况图文
 </h2>
 
 输入主题，或粘贴图文、文章、视频链接，自动生成**发布标题、正文和整套图片**。
@@ -13,13 +13,13 @@
 - **敏感词检测**：检查标题、正文等文案中的风险表达，支持按确认范围替换、删除，以及维护自己的词库。
 - **Agent 可直接调用**：Skill、MCP 和 OpenAPI 使用同一账号权限和当前报价。实况先查询能力与积分，再提交；网络重试恢复原任务。检测仅提供风险提示，不代表平台审核通过。
 
-[查看实况与敏感词 API](docs/openapi-live-review.md) · [Skill 使用说明](skill/redya-xiaohongshu/SKILL.md) · [MCP 工具清单](mcp/README.md) · [实况保存教程](https://hy.ithinkai.cn/tools/live-photo/save)
+[查看实况与敏感词 API](docs/openapi-live-review.md) · [Skill 使用说明](skill/redya-tuwen/SKILL.md) · [MCP 工具清单](mcp/README.md) · [实况保存教程](https://hy.ithinkai.cn/tools/live-photo/save)
 
 ## 生成步骤
 
 1. **生成文案与大纲**：先生成标题、正文、大纲和每页配图大纲，内容可修改。
 2. **批量生成图片**：根据确认后的大纲，批量生成整套图片。
-3. **一键发布**：支持**小红书、抖音、公众号、知乎等多平台**。
+3. **同步到发布页**。将一篇图文同步到**你选择的平台编辑页**，由你核对后确认发布。
 
 通过发布插件，将文案和图片自动填入你浏览器里的平台发布页面。你可以预览、修改，最后亲自点击发布。
 
@@ -216,7 +216,7 @@
 
 | 你要做的事 | 红鸦提供的功能 |
 | --- | --- |
-| 把已有内容变成图文 | 解析小红书图文、公众号文章或视频链接，整理为创作资料 |
+| 把已有内容变成图文 | 解析图文、公众号文章或视频链接，整理为创作资料 |
 | 复用自己的业务资料 | 关联知识库，使用品牌、课程、业务介绍等长期资料 |
 | 围绕真实商品创作 | 关联商品档案，复用商品信息、卖点与商品图片 |
 | 指定图片内容与布局 | 按页选择画面素材和版式参考，写明保留、替换与修改要求 |
@@ -235,15 +235,15 @@
 
 ### 一键同步多平台，预览后自己点击发布
 
-生成图文后，可以通过发布插件将**标题、正文和图片**同步到小红书、抖音、公众号、知乎等平台的浏览器发布页面。
+生成图文后，可以通过红鸦发布助手将**标题、正文和图片**同步到所选平台的编辑页。未指定平台时，Skill 会先询问你的选择。
 
 文案和图片自动填入后，你仍然可以检查、修改，最后亲自点击发布。具体支持的平台和操作步骤以插件当前版本为准。
 
-下面是这篇广州攻略的发布入口与同步到小红书编辑页后的实际截图：
+下面是这篇广州攻略的发布入口与同步到目标平台编辑页后的实际截图：
 
 ![红鸦生成完成后的发布菜单，可选择同步的平台](assets/readme/publish-platforms.png)
 
-![标题、正文和6张图片已同步到小红书浏览器发布页面，等待用户检查和点击发布](assets/readme/publish-xiaohongshu.png)
+![标题、正文和6张图片已同步到发布编辑页，等待用户检查和点击发布](assets/readme/publish-editor.png)
 
 **[前往红鸦，查看发布插件与使用教程 →](https://hy.ithinkai.cn)**
 
@@ -251,7 +251,7 @@
 
 给 Codex、Claude Code、WorkBuddy 等 Agent 安装红鸦 Skill，就可以在对话中提出需求、查看大纲、修改文案和生成图片。
 
-> 帮我做一篇广州2日游的小红书攻略。先给我标题、正文和每页大纲，我确认后再生成配图。
+> 帮我做一篇广州两日游图文攻略。先给我标题、正文和每页大纲，我确认后再生成配图。
 
 ![真实操作示例：WorkBuddy 调用红鸦 Skill，生成商品图文](assets/readme/agent-result.png)
 
@@ -268,11 +268,11 @@
 
 | 接入方式 | 用法 | 文档 |
 | --- | --- | --- |
-| **Skill** | 在 Agent 对话中生成大纲、修改内容、批量出图，创建或复用商品档案 | [Skill 说明](skill/redya-xiaohongshu/SKILL.md) |
+| **Skill** | 在 Agent 对话中生成大纲、修改内容、批量出图，创建或复用商品档案 | [Skill 说明](skill/redya-tuwen/SKILL.md) |
 | **MCP** | 通过支持 MCP 的客户端调用图文、实况、敏感词检测及个人词库工具 | [MCP 配置与工具清单](mcp/README.md) |
 | **OpenAPI** | 把图文创作、实况制作及敏感词检测集成到自己的应用中 | [接口文档](docs/openapi-v1.md) |
 
-各接入方式的功能以对应工具和接口文档为准；多平台同步通过发布插件完成。
+各接入方式的功能以对应工具和接口文档为准；红鸦发布助手每次将一篇图文同步到你选择的一个平台。
 
 ## 安装 Skill
 
@@ -285,7 +285,7 @@
 可以把下面这段发给你的 Agent：
 
 ```text
-请安装这个仓库里的 redya-xiaohongshu Skill：
+请安装这个仓库里的 redya-tuwen Skill：
 https://github.com/rnthking/redya-skills
 
 安装好后，帮我配置本地环境变量 REDYA_API_KEY 和 REDYA_BASE_URL。
@@ -296,9 +296,9 @@ REDYA_BASE_URL 使用 https://hy.ithinkai.cn。
 <summary><strong>手动安装到 Codex</strong></summary>
 
 ```bash
-mkdir -p ~/.codex/skills/redya-xiaohongshu
-curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-xiaohongshu/SKILL.md \
-  -o ~/.codex/skills/redya-xiaohongshu/SKILL.md
+mkdir -p ~/.agents/skills/redya-tuwen
+curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-tuwen/SKILL.md \
+  -o ~/.agents/skills/redya-tuwen/SKILL.md
 export REDYA_API_KEY='rk-你的key'
 export REDYA_BASE_URL='https://hy.ithinkai.cn'
 ```
@@ -309,22 +309,22 @@ export REDYA_BASE_URL='https://hy.ithinkai.cn'
 <summary><strong>手动安装到 Claude Code</strong></summary>
 
 ```bash
-mkdir -p ~/.claude/skills/redya-xiaohongshu
-curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-xiaohongshu/SKILL.md \
-  -o ~/.claude/skills/redya-xiaohongshu/SKILL.md
+mkdir -p ~/.claude/skills/redya-tuwen
+curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-tuwen/SKILL.md \
+  -o ~/.claude/skills/redya-tuwen/SKILL.md
 export REDYA_API_KEY='rk-你的key'
 export REDYA_BASE_URL='https://hy.ithinkai.cn'
 ```
 
 </details>
 
-其他 Agent 请将 [SKILL.md](skill/redya-xiaohongshu/SKILL.md) 放入其支持的技能目录。希望通过 MCP 接入的客户端可查看 [MCP 文档](mcp/README.md)。
+其他 Agent 请将 [SKILL.md](skill/redya-tuwen/SKILL.md) 放入其支持的技能目录。希望通过 MCP 接入的客户端可查看 [MCP 文档](mcp/README.md)。
 
 ### 3. 生成你的第一篇图文
 
 安装后直接问「怎么用」，可以看到四种创作模式、敏感词检测和发布的七条示例。查看帮助无需 API Key。
 
-> 帮我写一篇「办公室绿植推荐」的小红书图文。先给我看标题、正文和每页大纲，确认后再生成图片。
+> 帮我写一篇「办公室绿植推荐」图文。先给我看标题、正文和每页大纲，确认后再生成图片。
 
 商品图文也可以直接说：
 

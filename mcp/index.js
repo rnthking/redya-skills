@@ -91,7 +91,7 @@ const server = new McpServer({
 
 server.tool(
   'generate_outline',
-  '生成一篇小红书图文的大纲(标题+正文+每页图片说明)。同步接口,通常几秒到1分钟返回,服务端总上限5分钟(包含渠道切换),客户端等待上限6分钟。文本渠道按后台对应创作模式的当前顺序调用,明确的渠道失败会切换下一项,不因格式错误反复重写。消耗积分(默认2积分/次,生成成功后扣分)。返回的 record_id 是这篇图文的唯一标识,后续编辑/出图/查询都用它。普通模式只需 topic;商品图文(带货)模式必须传 product_id(先用 create_product 建档或用 list_products 查已有商品)。auto=true 表示大纲完成后立即整篇出图(异步),之后用 get_record 轮询;缺省 auto=false,可先用 update_outline 修改大纲,再调 generate_images 出图。',
+  '生成一篇图文的大纲(标题+正文+每页图片说明)。同步接口,通常几秒到1分钟返回,服务端总上限5分钟(包含渠道切换),客户端等待上限6分钟。文本渠道按后台对应创作模式的当前顺序调用,明确的渠道失败会切换下一项,不因格式错误反复重写。消耗积分(默认2积分/次,生成成功后扣分)。返回的 record_id 是这篇图文的唯一标识,后续编辑/出图/查询都用它。普通模式只需 topic;商品图文(带货)模式必须传 product_id(先用 create_product 建档或用 list_products 查已有商品)。auto=true 表示大纲完成后立即整篇出图(异步),之后用 get_record 轮询;缺省 auto=false,可先用 update_outline 修改大纲,再调 generate_images 出图。',
   {
     creation_mode: z.enum(['normal', 'product', 'viral_clone', 'live_photo']).optional().describe('普通、商品、复刻这篇、实况图文分别选用对应模式'),
     live_settings: z.object({
@@ -105,7 +105,7 @@ server.tool(
     clone_mode: z.enum(['same_topic', 'new_topic']).optional().describe('同主题或换主题复刻'),
     source_id: z.string().optional().describe('复刻必填，来自 create_source，状态须为 ready'),
     topic: z.string().describe('创作主题,必填。例如"三伏天养生茶推荐"'),
-    style: z.string().optional().describe('风格代码,可选。缺省: 普通模式=xiaohongshu_2,带货模式=xiaohongshu_4'),
+    style: z.string().optional().describe('风格代码，可选。省略时按创作模式使用默认配置。'),
     prompt_length: z.enum(['short', 'long']).optional().describe('图片说明长短,short|long,默认 short'),
     product_id: z.string().optional().describe('商品档案 ID,商品图文(带货)模式必传。来自 create_product 或 list_products'),
     skill_id: z.string().optional().describe('带货 Skill ID,可选。来自 list_skills,决定带货文案的写法'),
@@ -292,8 +292,8 @@ server.tool(
 );
 
 server.tool(
-  'prepare_publish', '打开本人已完成作品的平台发布流程。awaiting_browser 表示等待浏览器填入编辑器。',
-  { record_id: z.string(), platform: z.string().describe('目标平台，例如 xiaohongshu') },
+  'prepare_publish', '按用户明确选择的平台同步已完成图文。未指定平台时先询问，不能自行选择。awaiting_browser 表示等待浏览器填入编辑页，最后由用户确认发布。',
+  { record_id: z.string(), platform: z.string().trim().min(1).describe('用户明确指定的目标平台编码，例如公众号为 weixin，微博为 weibo。没有默认值。') },
   async ({ record_id, platform }) => run(() => callApi('POST', `/openapi/v1/records/${encodeURIComponent(record_id)}/publish`, { platform }))
 );
 
