@@ -20,7 +20,7 @@
 
 ## 核心概念与流程
 
-一篇小红书图文 = 一条 **record**(record_id 标识)。两步生成:
+一篇图文 = 一条 **record**(record_id 标识)。两步生成:
 1. **大纲**(同步,秒级~1分钟): 标题 + 正文 + 每页图片说明
 2. **出图**(异步,1~5分钟): 按大纲逐页生成图片,轮询状态或用 webhook 回调
 
@@ -34,7 +34,7 @@
 
 ## 爆文复刻
 
-先调用 `POST /openapi/v1/sources` 解析小红书图文链接，轮询 `GET /openapi/v1/sources/:source_id` 至 `ready`。然后请求 `POST /openapi/v1/outlines`。
+先调用 `POST /openapi/v1/sources` 解析有权使用的图文链接，轮询 `GET /openapi/v1/sources/:source_id` 至 `ready`。然后请求 `POST /openapi/v1/outlines`。
 
 ```json
 {"creation_mode":"viral_clone","clone_mode":"same_topic","source_id":"替换为刚解析的ID","topic":"按原笔记的页序重新创作","auto":false}
@@ -47,7 +47,6 @@
 ```jsonc
 {
   "topic": "三伏天养生茶推荐",        // 必填,创作主题
-  "style": "xiaohongshu_2",          // 可选,风格。默认: 普通=xiaohongshu_2,带货=xiaohongshu_4
   "prompt_length": "short",          // 可选 short|long,默认 short
   "product_id": "36",                // 可选,商品图文模式必传(见 /products)
   "skill_id": "real_exp",            // 可选,带货 Skill(见 /skills)
@@ -62,12 +61,11 @@
 {
   "record_id": "5fb16b40-...",
   "title": "三伏天喝对茶,湿气悄悄溜走✨",
-  "content": "小红书正文...",
+  "content": "图文正文...",
   "pages": [
     {"index":0, "type":"cover",   "content":"封面:..."},
     {"index":1, "type":"content", "content":"...", "matched_image_id":"img_2"}  // 商品模式含配图id
   ],
-  "style": "xiaohongshu_2",
   "points_cost": 2,
   "status": "draft"
 }
@@ -178,7 +176,7 @@ auto=true 时额外返回 `task_id` / `pages_submitted` / `images_points_cost`,`
 
 - 单篇最多 15 页
 - 大纲接口为同步调用,服务端总超时上限 5 分钟(包含渠道切换),客户端请设至少 6 分钟超时(curl `--max-time 360`)
-- 大纲文本渠道按后台对应创作模式的当前配置顺序调用,普通/商品/爆文复刻独立配置。旧 Skill 的 `xiaohongshu_2/3/4` 参数仍兼容;明确的渠道失败可切换下一项,单次大纲最多 3 个渠道,不因内容格式错误自动重写
+- 大纲文本渠道按后台对应创作模式的当前配置顺序调用,普通/商品/爆文复刻独立配置。旧版风格代码仍兼容;明确的渠道失败可切换下一项,单次大纲最多 3 个渠道,不因内容格式错误自动重写
 - 生成内容归属与合规责任由调用方承担,平台保留全部生成记录
 - 请勿并发对同一 record 提交出图(409 保护)
 

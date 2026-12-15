@@ -1,13 +1,15 @@
 ---
-name: redya-xiaohongshu
-description: 使用红鸦 AI 创作普通图文、商品图文、爆文复刻和 Live 实况图文，支持一步出图、分步生成和批量创作。用户说「复刻这篇」「复刻爆文」并附上笔记链接或分享口令时，用红鸦 API 解析原文，进入爆文复刻模式；说「用商品图做种草笔记」或「把照片转成实况图」时，分别进入商品图文或实况图文模式。也可单独检测文案敏感词，或通过插件将已有作品同步到目标平台编辑器，由用户确认发布。用户问「怎么用」时，直接给出可复制的指令示例。
+name: redya-tuwen
+description: 用红鸦 AI 创作普通图文、商品图文、爆文复刻和 Live 实况图文。适用于按主题、商品、照片或参考链接生成图文，修改大纲、批量出图、检测文案，以及按用户选择同步到发布编辑页。
 metadata:
-  displayName: "小红书图文与实况图·红鸦 AI"
+  displayName: "红鸦 AI · 图文创作"
 ---
 
-# 小红书图文与实况图·红鸦 AI
+# 红鸦 AI · 图文创作
 
-通过红鸦(RedYA)开放平台 API,为用户生成完整的小红书图文笔记:标题 + 正文 + 多页配图。支持普通图文、商品图文、逐页爆文复刻和 Live 实况图文。
+参考作品用于理解结构和排版。直接使用原图、原文文案或其他素材前，先确认用户有权使用。同步成稿后，由用户在目标平台核对并确认发布。
+
+通过红鸦 AI 开放平台 API 生成标题、正文和多页配图。支持普通图文、商品图文、爆文复刻和 Live 实况图文。
 
 ## 怎么用 · 可以直接复制的指令
 
@@ -19,11 +21,11 @@ metadata:
 | --- | --- |
 | 普通图文 | 用红鸦写一篇「周末书桌收纳」图文，做 4 页，先给我看标题、正文和每页大纲。 |
 | 商品图文 | 用我已建档的「青皮无花果干」做一篇办公室零食图文，卖点按商品档案写，只在最后一页展示包装，直接出图。 |
-| 爆文复刻 | 复刻这篇：[粘贴小红书分享口令]。参考原图样式，换成「过了 25 岁想要皮肤好，切记这些」，直接一步出图。 |
+| 参考创作 | 参考这篇图文的内容结构，用自己的主题和素材做一篇办公桌整理指南。 |
 | 实况图文 · 用自己的照片 | 用我上传的这几张照片做一篇周末探店实况图文。保留原图，写好标题和正文，直接转实况。 |
 | 实况图文 · 用 AI 配图 | 做一篇球鞋开箱实况图文，参考我上传的球鞋图生成实拍风格配图。先给我看大纲。 |
 | 敏感词检测 | 用红鸦查一下这段文案：[粘贴文案]。标出命中的词和原因，先给我看修改建议。 |
-| 发布已有作品 | 把刚才那篇图文带到小红书发布编辑器，填好标题、正文和图片，我来确认发布。 |
+| 发布已有作品 | 把刚才那篇图文同步到公众号编辑页，填好标题、正文和图片，我来确认发布。 |
 
 想先修改内容，可以说「先给我看大纲」，看完接一句「第 2 页改成收纳前后对比，其他页按原稿，确认出图」。想直接拿成品，就说「直接出图」或「一步出实况」。
 
@@ -53,10 +55,10 @@ metadata:
 | --- | --- |
 | 给一个主题写图文、普通图文 | `POST /openapi/v1/outlines`，传 `creation_mode="normal"`。 |
 | 商品图文、用我的商品档案做种草笔记 | 先匹配已有商品，或用商品照片建档。传 `creation_mode="product"` 和字符串形式的 `product_id`。缺档案或素材时询问用户。 |
-| 复刻爆文、爆文复刻、复刻这篇＋小红书链接或分享口令 | 整段口令原样发送到 `POST /openapi/v1/sources` 的 `url` 字段。轮询到 `ready`，再用 `creation_mode="viral_clone"`、`source_id`、`clone_mode` 创建大纲。换主题用 `new_topic`，保留主题用 `same_topic`。将新主题和画面要求写进 `topic`，保留原图顺序。 |
+| 复刻爆文、爆文复刻、复刻这篇＋图文链接或分享口令 | 整段口令原样发送到 `POST /openapi/v1/sources` 的 `url` 字段。轮询到 `ready`，再用 `creation_mode="viral_clone"`、`source_id`、`clone_mode` 创建大纲。换主题用 `new_topic`，保留主题用 `same_topic`。将新主题和画面要求写进 `topic`，保留原图顺序。 |
 | 用照片做实况图文、生成实拍图再转 Live | 传 `creation_mode="live_photo"` 和 `live_settings`，按下文「实况图文」创建整篇作品。 |
 | 查这段话的敏感词、检测这篇的大纲 | 用 `POST /openapi/v1/content-review` 检查指定文字。对已有作品，先读标题、正文和页面文案。仅检测时到报告为止。 |
-| 把这篇图文发布到某个平台 | 用已完成作品的 `record_id` 发起发布，按「发布到平台编辑器」操作。 |
+| 发布或同步已有图文 | 先确认用户选择的目标平台。没有指定时先询问，得到明确答复后按「发布到平台编辑器」操作。 |
 
 生成模式和创作方式分别选择。「一步出图」「直接出图」「一步出实况」均传 `auto:true`，自动衔接解析、检测、出图或转实况。分步创作传 `auto:false`，展示标题、正文与逐页大纲或保留的原图，等用户确认再继续。每次核对服务返回的 `creation_mode`。模式不符、原文解析失败或缺少素材时报告具体原因并停在当前记录。
 
@@ -94,21 +96,21 @@ metadata:
 
 `status: partial` 表示部分页失败。查看 `pages` 里哪些页 `status` 为 `failed`,**明确告诉用户是哪几页失败了**,并询问是否要对失败页单页重生成(`POST /openapi/v1/images/regenerate`)。重生成同样是异步的,继续轮询同一条 record。
 
-### 4. 链接改写与逐页复刻
+### 4. 链接解析与参考创作
 
-用户丢来一条**小红书 / 抖音 / 公众号 / 快手 / B站**链接(或整段分享口令)时,不要让他重新描述内容:
+用户提供图文、文章、视频链接或整段分享口令时，直接使用用户提供的内容。
 
 1. `POST /openapi/v1/sources` 提交链接(**扣 2 积分**,解析失败不扣);
 2. 每 5~10 秒轮询 `GET /openapi/v1/sources/:source_id`,直到 `status` 为 `ready` 或 `failed`;
 3. 核对解析的标题、作者及原图数量。一条明确口令对应一步出图时，直接继续；解析到多条候选或用户要求先看时，再确认原文。
-4. 用户说「复刻爆文」「爆文复刻」「按原图逐页复刻」时，使用已解析的带图小红书笔记，调用 `POST /openapi/v1/outlines`，显式传入 `creation_mode: "viral_clone"`、`source_id` 和 `topic`。同主题用 `clone_mode: "same_topic"`，换主题用 `"new_topic"`。如果只有主题，先索取原笔记链接。需要替换主体时，在大纲请求的 `image_urls` 里提供自己的画面素材。默认原笔记 P1 对应新 P1，以此类推。
+4. 用户说「复刻爆文」「爆文复刻」「按原图逐页复刻」时，使用已解析的带图图文笔记，调用 `POST /openapi/v1/outlines`，显式传入 `creation_mode: "viral_clone"`、`source_id` 和 `topic`。同主题用 `clone_mode: "same_topic"`，换主题用 `"new_topic"`。如果只有主题，先索取原笔记链接。需要替换主体时，在大纲请求的 `image_urls` 里提供自己的画面素材。默认原笔记 P1 对应新 P1，以此类推。
 5. 分步验收时传 `auto: false`，展示 `record_id`、`creation_mode`、大纲和页数。只有响应明确返回 `creation_mode: "viral_clone"` 才能报告复刻大纲成功。等用户确认后，仅用该 `record_id` 调用 `POST /openapi/v1/images`。遇到错误或模式不符时停止，不要自动重试或改为普通出图。
 6. 用户只想参考链接改写时，大纲请求仅需主题与 `source_id`。只给链接、用途不明时，先确认要改写文案还是逐页复刻。
 
 要点:
 
-- **视频类**(抖音/快手/B站,以及小红书视频笔记)的价值在 `transcript`(口播文案)——阿里云语音识别转写的原视频人声。`content_text` 往往很短甚至是空的;
-- **图文类**(公众号、小红书图文)的价值在 `content_text` 和 `images`;
+- **视频类**(抖音/快手/B站,以及视频笔记)的价值在 `transcript`(口播文案)——阿里云语音识别转写的原视频人声。`content_text` 往往很短甚至是空的;
+- **图文和文章**主要读取 `content_text` 和 `images`。
 - `transcript` 为空且 `content_type` 是 `video` 时,多半是纯 BGM 没有人声,如实告诉用户,别硬编;
 - 解析结果**保留 72 小时**,过期后 `source_id` 失效,需要重新解析。
 
@@ -137,7 +139,7 @@ metadata:
 ```python
 import json
 from pathlib import Path
-payload = {"topic": "三伏天养生茶推荐", "style": "xiaohongshu_2"}
+payload = {"topic": "三伏天养生茶推荐"}
 Path("request.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 ```
 
@@ -162,7 +164,10 @@ curl -sS --max-time 360 "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1/ou
 
 ## 发布到平台编辑器
 
-对已完成作品调用 `POST /openapi/v1/records/:record_id/publish`，例如 `{"platform":"xiaohongshu"}`。返回 `awaiting_browser` 后，用红鸦站点的同一账号打开 `editor_path`，点击「发布」，选择 `menu_label`。在已经安装红鸦发布插件的浏览器中核对目标平台、图片数、标题和正文。在平台编辑器看到内容后可以报告“已填入，待发布”。缺少插件、需要登录或没有浏览器时，把当前环节和入口告诉用户。仅在用户要求正式发布且平台有成功回执时报告“已发布”。
+1. 用户已指定平台时，直接使用该平台。未指定时先问「你想把这篇图文同步到哪个平台？」等用户明确选择后再调用接口。不能从参考链接、示例、历史选择或作品类型推断发布平台。用户只问操作方法时，仅说明步骤。
+2. 对已完成的作品请求 `POST /openapi/v1/records/{record_id}/publish`。必填字段 `platform` 使用用户所选平台的接口编码，例如公众号对应 `weixin`，微博对应 `weibo`。若平台不支持或名称含糊，先说明情况并询问，不自行改选。
+3. 收到 `awaiting_browser` 后，用已登录同一红鸦账号并安装红鸦发布助手的浏览器打开同站点的 `editor_path`。点击「同步到发布页」，按用户指定的平台选择菜单项。用响应的 `menu_label` 和平台名称核对，无法确认时先询问用户。没有浏览器、缺少插件或需要登录时，说明当前进度并提供入口。
+4. 在目标编辑页核对账号、标题、正文和图片顺序。确认填入后回复「已填入，待你确认发布」，由用户手动确认。仅收到跳转或请求回执时，不得报告已填入或已发布。
 
 ## 单独转换实况图与检测敏感词
 
@@ -200,9 +205,9 @@ curl --fail --max-time 120 "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1
 
 ### POST /openapi/v1/outlines — 生成大纲(同步)
 
-用途:根据主题生成小红书图文大纲(标题 + 正文 + 每页图片说明)。同步接口,通常秒级~1 分钟返回,复杂内容可能更久。服务端总超时上限 **5 分钟**(包含渠道切换),**curl 请带 `--max-time 360`**,为返回和保存结果留出余量。
+用途:根据主题生成图文大纲(标题 + 正文 + 每页图片说明)。同步接口,通常秒级~1 分钟返回,复杂内容可能更久。服务端总超时上限 **5 分钟**(包含渠道切换),**curl 请带 `--max-time 360`**,为返回和保存结果留出余量。
 
-文本渠道按网页后台对应创作模式的当前配置调用。普通图文与商品图文分别使用各自的渠道列表,按配置顺序选择;遇到 503、额度不足等明确的渠道失败时切换下一项,单次大纲最多调用 3 个渠道。不会因格式检查失败反复重写或自动补全。旧版 Skill 传入的 `xiaohongshu_2`、`xiaohongshu_3`、`xiaohongshu_4` 继续兼容,无需为了渠道修复重新安装。`style` 不用于指定文本渠道,默认输出上限为 16000 tokens(可由管理员按渠道配置覆盖)。
+文本渠道按网页后台对应创作模式的当前配置调用。普通图文与商品图文分别使用各自的渠道列表,按配置顺序选择;遇到 503、额度不足等明确的渠道失败时切换下一项,单次大纲最多调用 3 个渠道。不会因格式检查失败反复重写或自动补全。旧版风格代码继续兼容。`style` 不用于指定文本渠道,默认输出上限为 16000 tokens(可由管理员按渠道配置覆盖)。
 
 ```bash
 curl -sS --max-time 360 -X POST "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1/outlines" \
@@ -210,7 +215,6 @@ curl -sS --max-time 360 -X POST "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/opena
   -H "Content-Type: application/json" \
   -d '{
     "topic": "三伏天养生茶推荐",
-    "style": "xiaohongshu_2",
     "prompt_length": "short"
   }'
 ```
@@ -219,19 +223,19 @@ curl -sS --max-time 360 -X POST "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/opena
 - `topic`(必填)创作主题
 - `creation_mode` 可选 `normal`、`product` 或 `viral_clone`。逐页复刻须显式传 `viral_clone`。
 - `clone_mode` 仅用于复刻，同主题用 `same_topic`，换主题用 `new_topic`。
-- `style` 可选。默认普通图文用 `xiaohongshu_2`，商品图文用 `xiaohongshu_4`，逐页复刻由服务端选取支持图片输入的复刻模型。
+- `style` 可选。未指定时省略，由服务端按创作模式选择默认配置。逐页复刻由服务端选择支持图片输入的模型。
 - `prompt_length`(可选)`short`|`long`,默认 `short`
 - `product_id`(可选)商品图文模式必传(见 /products)
 - `skill_id`(可选)带货 Skill(见 /skills)
 - `image_urls` 可选。普通模式可提供参考图，复刻模式可提供最多 10 张自己的主体素材。
-- `source_id` 来自 `POST /sources`。逐页复刻必填，要求带原图的小红书图文已解析完成。
+- `source_id` 来自 `POST /sources`。逐页复刻必填，要求带原图的图文已解析完成。
 - `knowledge_base_ids`(可选)知识库 ID 数组,最多 5 个(见 /knowledge-bases)。用户没提就别带
 - `auto`(可选)`true` = 大纲完成后立即整篇出图
 - `callback_url`(可选)auto 时出图完成后 webhook 回调
 
 响应关键字段(auto=false):
 - `record_id` 本篇图文唯一标识,后续所有操作都用它
-- `title` / `content` 标题与小红书正文
+- `title` / `content` 标题与正文
 - `pages[]` 每页说明:`index`、`type`(cover/content)、`content`(图片说明);商品模式还有 `matched_image_id`(配图 id)
 - `points_cost` 本次扣的积分
 - `status` 为 `draft`
@@ -240,7 +244,7 @@ auto=true 时额外返回 `task_id`、`pages_submitted`、`images_points_cost`,`
 
 ### PUT /openapi/v1/outlines/:record_id — 编辑大纲
 
-用途:按用户修改意见更新大纲。`pages` 是**整组覆盖**(1~15 页),要把没改的页也原样带上。
+用途:按用户修改意见更新大纲。`pages` 是**整组覆盖**（爆文复刻 1~18 页，其他模式 1~15 页）,要把没改的页也原样带上。
 
 ```bash
 curl -sS -X PUT "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1/outlines/5fb16b40-xxxx" \
@@ -376,7 +380,7 @@ curl -sS "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1/skills" \
 
 `url` 可以是纯链接,也可以直接把整段分享口令粘进来(如 `7.41 复制打开抖音,看看【...】 https://v.douyin.com/xxx/`),服务端会自己提取。
 
-支持的平台:小红书(`xiaohongshu.com` / `xhslink.com` / `xhslink.cn`)、抖音(`douyin.com`)、公众号(`mp.weixin.qq.com`)、快手(`kuaishou.com`)、B站(`bilibili.com` / `b23.tv`)。
+支持图文分享链接、公众号文章，以及抖音、快手和 B 站等视频链接。具体可用内容以解析结果为准。
 
 响应:`{"source_id":"src_...","platform":"douyin","content_type":"video","status":"pending","points_cost":2}`
 
@@ -443,7 +447,7 @@ curl -sS "${REDYA_BASE_URL:-https://hy.ithinkai.cn}/openapi/v1/me" \
 
 ## 注意事项
 
-- 单篇最多 **15 页**;`PUT /outlines/:id` 的 pages 必须 1~15 页。
+- 爆文复刻最多 **18 张原图、18 页**，其他模式最多 **15 页**。编辑大纲和整篇出图使用相同的页数上限。
 - 大纲接口是同步的,服务端总超时上限 **5 分钟**,包含渠道切换;curl 请带 **`--max-time 360`**。5 分钟是最长等待时间,不是每次都要等满。
 - 图片 URL 是 COS 直链,**建议 7 天内转存**到用户自己的存储,长期引用别依赖原链接。
 - 请勿并发对同一 record 提交出图(有 409 保护)。

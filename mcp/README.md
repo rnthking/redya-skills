@@ -1,6 +1,6 @@
 # redya-mcp — 红鸦开放平台 MCP Server
 
-把红鸦开放平台 OpenAPI v1(见 `docs/openapi-v1.md`)包装成 **MCP stdio Server**,让 Claude Code、Cursor 等支持 MCP 的 Agent 直接生成小红书图文:生成大纲 → (可选修改) → 整篇出图 → 轮询取结果,以及商品建档、单页重生成等。
+把红鸦开放平台 OpenAPI v1(见 `docs/openapi-v1.md`)包装成 **MCP stdio Server**,让 Claude Code、Cursor 等支持 MCP 的 Agent 直接生成图文:生成大纲 → (可选修改) → 整篇出图 → 轮询取结果,以及商品建档、单页重生成等。
 
 - 计费、记录与网页端完全同源(消耗绑定账号的积分,来源标记 `api`)
 - 依赖: Node.js ≥ 18(用全局 `fetch`)、`@modelcontextprotocol/sdk`、`zod`

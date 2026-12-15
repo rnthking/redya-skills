@@ -1,9 +1,9 @@
 <h2 align="center">
   <img src="assets/readme/redya-skill-title.svg" alt="红鸦AI-skill" width="240" height="48"><br>
-  输入主题、图文、文章或视频，生成小红书图文与 Live 实况图文
+  输入主题或参考链接，生成多平台图文与 Live 实况图文
 </h2>
 
-输入主题，或粘贴图文、文章、视频链接，自动生成**发布标题、正文和整套图片**。
+红鸦 AI 支持**多平台图文内容创作**。输入主题，或粘贴图文、文章、视频链接，自动生成**标题、正文和整套配图**。
 
 红鸦网页端提供 **普通图文、爆文复刻、商品图文、Live 实况图文** 四种创作方式，支持关联知识库和商品档案。[查看四种创作方式](#四种创作方式从输入到成品)
 
@@ -13,13 +13,13 @@
 - **敏感词检测**：检查标题、正文等文案中的风险表达，支持按确认范围替换、删除，以及维护自己的词库。
 - **Agent 可直接调用**：Skill、MCP 和 OpenAPI 使用同一账号权限和当前报价。实况先查询能力与积分，再提交；网络重试恢复原任务。检测仅提供风险提示，不代表平台审核通过。
 
-[查看实况与敏感词 API](docs/openapi-live-review.md) · [Skill 使用说明](skill/redya-xiaohongshu/SKILL.md) · [MCP 工具清单](mcp/README.md) · [实况保存教程](https://hy.ithinkai.cn/tools/live-photo/save)
+[查看实况与敏感词 API](docs/openapi-live-review.md) · [Skill 使用说明](skill/redya-tuwen/SKILL.md) · [MCP 工具清单](mcp/README.md) · [实况保存教程](https://hy.ithinkai.cn/tools/live-photo/save)
 
 ## 生成步骤
 
 1. **生成文案与大纲**：先生成标题、正文、大纲和每页配图大纲，内容可修改。
 2. **批量生成图片**：根据确认后的大纲，批量生成整套图片。
-3. **一键发布**：支持**小红书、抖音、公众号、知乎等多平台**。
+3. **同步到发布页**。将一篇图文同步到**你选择的平台编辑页**，由你核对后确认发布。
 
 通过发布插件，将文案和图片自动填入你浏览器里的平台发布页面。你可以预览、修改，最后亲自点击发布。
 
@@ -31,7 +31,7 @@
   <a href="#安装-skill"><strong>安装 Skill</strong></a>
 </p>
 
-[![红鸦主页：主题输入、链接解析、创作模式和精选案例](assets/readme/redya-home.png)](https://hy.ithinkai.cn)
+[![红鸦 AI 创作中心的链接解析、主题输入与创作设置](assets/readme/redya-home.jpg)](https://hy.ithinkai.cn)
 
 ## 四种创作方式，从输入到成品
 
@@ -55,9 +55,9 @@
 
 > 生成广州2日游攻略，包含两日游玩路线、美食清单和实用建议。
 
-下面是带参考链接的实际输入截图；图中选择的是「爆文复刻」，填写的要求为「参考原图风格，生成广州2日游攻略」。
+选择「普通图文」，输入主题。在「创作设置」中选择「分步创作」，就能先看大纲再生成图片。
 
-![输入截图：解析参考链接并填写广州2日游主题](assets/readme/normal-reference-input.png)
+![普通图文模式下输入广州两日游攻略的主题和要求](assets/readme/normal-reference-input.jpg)
 
 <br>
 
@@ -81,11 +81,11 @@
 
 **① 解析链接，填写改写要求**
 
-这个案例以「一周花茶不重样，养生秘籍大公开」为原文。粘贴链接并选择「爆文复刻」，解析后在「我的要求」里填写：
+这个案例以「一周花茶不重样，养生秘籍大公开」为原文。粘贴自有或已获授权的作品链接，点击「解析」，选择「爆文复刻」。在「我的要求」里写明想改的内容。
 
 > 换成6张茉莉花茶搭配
 
-![输入花茶笔记链接，解析原文并填写“换成6张茉莉花茶搭配”](assets/readme/clone-input.png)
+![爆文复刻模式下的链接输入框与花茶搭配改写要求](assets/readme/clone-input.jpg)
 
 <br>
 
@@ -113,17 +113,15 @@
 
 > 写一篇果蔬脆片的种草图文，围绕办公室下午茶和追剧零食场景展开。
 
-关联自己的果蔬脆片商品后，红鸦会结合商品资料、卖点和素材组织内容。
+点击「关联商品」，选择果蔬脆片的商品档案。红鸦会结合商品资料、卖点和素材组织内容。
 
-选择「商品图文」，点击「关联商品」：
-
-![选择商品图文模式并点击关联商品入口](assets/readme/product-mode-entry.png)
+![选择商品图文模式并点击关联商品入口](assets/readme/product-mode-entry.jpg)
 
 <br>
 
-在关联窗口中选择商品档案、素材图片和本篇使用的 Skill，再确认关联：
+下图用一款茶饮演示关联窗口。做果蔬脆片图文时，选择对应的商品档案、创作 Skill 和实拍图，再点「确认关联」。
 
-![关联商品窗口：选择商品档案、素材图片和创作Skill](assets/readme/product-association.png)
+![以茶饮为例选择商品档案、创作 Skill 和素材图片](assets/readme/product-association.jpg)
 
 <br>
 
@@ -150,9 +148,9 @@
 - **使用素材原图**。上传自己的照片，红鸦生成标题和正文，配图使用上传的原图。使用原图不消耗生图积分。
 - **AI 生成实拍图**。上传产品图或选用产品图库素材，让 AI 生成实拍风格的配图，再用这些图片制作实况。
 
-下图以宝宝针织帽为例，解析参考链接、上传黄色帽子的素材，再写明要替换的内容。
+下图以黄色宝宝针织帽为例，写明要展示的帽檐、针织纹理和佩戴效果。
 
-![在创作中心选择实况图文，解析参考链接、上传素材并填写改写要求](assets/readme/live/step-1-input.jpg)
+![在实况图文模式中输入宝宝针织帽的拍摄要求](assets/readme/live/step-1-input.jpg)
 
 生成后可在结果页检查标题、正文和配图。
 
@@ -164,7 +162,7 @@
 
 图片准备好后，在结果页点击「转实况」，选择一张、几张或整篇制作。普通图文、商品图文和爆文复刻的成品也可以从结果页转实况。
 
-![创作结果页右上角的转实况入口](assets/readme/live/step-2-entry.jpg)
+![红鸦官网新人引导中标出的「转实况」入口](assets/readme/live/step-2-entry.jpg)
 
 制作时可以选免费镜头动效或 AI 转 Live。AI 的「自然微动」无需填写提示词。切到「自定义动作」后，可以为不同图片分别描述动作，留空的图片使用自然微动。
 
@@ -208,15 +206,15 @@
 
 ---
 
-## 从资料到整篇图文，接着完成发布
+## 准备资料、生成图文并同步到发布页
 
-**主题 / 文章 / 视频 → 选择创作方式 → 关联资料与素材 → 标题、正文和大纲 → 修改并生成图片 → 下载或同步发布**
+**主题 / 文章 / 视频 → 选择创作方式 → 关联资料与素材 → 标题、正文和大纲 → 修改并生成图片 → 下载或同步到发布页**
 
-![红鸦创作输入说明：链接、主题、创作模式、知识库、素材和图片样式](assets/readme/creation-input.png)
+![在创作中心切换普通图文、实况图文、商品图文和爆文复刻](assets/readme/creation-input.jpg)
 
 | 你要做的事 | 红鸦提供的功能 |
 | --- | --- |
-| 把已有内容变成图文 | 解析小红书图文、公众号文章或视频链接，整理为创作资料 |
+| 把已有内容变成图文 | 解析多平台图文、公众号文章或视频链接，整理为创作资料 |
 | 复用自己的业务资料 | 关联知识库，使用品牌、课程、业务介绍等长期资料 |
 | 围绕真实商品创作 | 关联商品档案，复用商品信息、卖点与商品图片 |
 | 指定图片内容与布局 | 按页选择画面素材和版式参考，写明保留、替换与修改要求 |
@@ -227,23 +225,23 @@
 **画面素材决定画面里使用什么；版式参考帮助指定怎样组织布局和视觉样式。**
 
 <details>
-<summary><strong>展开查看完整操作示例：解析、商品关联、大纲、批量生成与 Agent 调用</strong></summary>
+<summary><strong>展开查看创作设置，选择创作方式、生成篇数和整套样式</strong></summary>
 
-![红鸦从内容解析到图文生成的完整操作示例](assets/readme/workflow-overview.png)
+![红鸦创作设置中的分步创作、一步出图、生成篇数和整套样式](assets/readme/workflow-overview.jpg)
 
 </details>
 
-### 一键同步多平台，预览后自己点击发布
+### 同步到发布页，核对后手动发布
 
-生成图文后，可以通过发布插件将**标题、正文和图片**同步到小红书、抖音、公众号、知乎等平台的浏览器发布页面。
+生成图文后，可以通过红鸦发布助手将**标题、正文和图片**同步到所选平台的编辑页。未指定平台时，Skill 会先询问你的选择。
 
 文案和图片自动填入后，你仍然可以检查、修改，最后亲自点击发布。具体支持的平台和操作步骤以插件当前版本为准。
 
-下面是这篇广州攻略的发布入口与同步到小红书编辑页后的实际截图：
+在「创作完成」页点击「同步到发布页」，从菜单中选择一个平台。下图展示部分选项。
 
-![红鸦生成完成后的发布菜单，可选择同步的平台](assets/readme/publish-platforms.png)
+![创作完成页的同步菜单与部分平台选项](assets/readme/publish-platforms.jpg)
 
-![标题、正文和6张图片已同步到小红书浏览器发布页面，等待用户检查和点击发布](assets/readme/publish-xiaohongshu.png)
+![官网电脑端教程中的同步、核对和手动确认发布步骤](assets/readme/publish-editor.jpg)
 
 **[前往红鸦，查看发布插件与使用教程 →](https://hy.ithinkai.cn)**
 
@@ -251,28 +249,28 @@
 
 给 Codex、Claude Code、WorkBuddy 等 Agent 安装红鸦 Skill，就可以在对话中提出需求、查看大纲、修改文案和生成图片。
 
-> 帮我做一篇广州2日游的小红书攻略。先给我标题、正文和每页大纲，我确认后再生成配图。
+> 帮我做一篇广州两日游图文攻略。先给我标题、正文和每页大纲，我确认后再生成配图。
 
-![真实操作示例：WorkBuddy 调用红鸦 Skill，生成商品图文](assets/readme/agent-result.png)
+![红鸦 AI Skills 安装页提供的广州两日游图文试用指令](assets/readme/agent-result.jpg)
 
-操作截图来自[红鸦完整工作流教程](https://mp.weixin.qq.com/s/7kIZOFyF13ySMdCJrLqsTQ)。
+可在[红鸦 AI Skills 安装页](https://hy.ithinkai.cn/developer)复制试用指令。
 
 生成记录可以在同账号网页端「我的创作」中查看，继续预览、保存或下载。
 
 <details>
-<summary><strong>查看 Agent 与网页端「我的创作」的操作截图</strong></summary>
+<summary><strong>查看网页端「我的创作」入口和搜索框</strong></summary>
 
-![Agent 调用后，在网页端查看同一账号的创作记录](assets/readme/agent-web-sync.png)
+![红鸦网页端「我的创作」页面的标题搜索框](assets/readme/agent-web-sync.jpg)
 
 </details>
 
 | 接入方式 | 用法 | 文档 |
 | --- | --- | --- |
-| **Skill** | 在 Agent 对话中生成大纲、修改内容、批量出图，创建或复用商品档案 | [Skill 说明](skill/redya-xiaohongshu/SKILL.md) |
+| **Skill** | 在 Agent 对话中生成大纲、修改内容、批量出图，创建或复用商品档案 | [Skill 说明](skill/redya-tuwen/SKILL.md) |
 | **MCP** | 通过支持 MCP 的客户端调用图文、实况、敏感词检测及个人词库工具 | [MCP 配置与工具清单](mcp/README.md) |
 | **OpenAPI** | 把图文创作、实况制作及敏感词检测集成到自己的应用中 | [接口文档](docs/openapi-v1.md) |
 
-各接入方式的功能以对应工具和接口文档为准；多平台同步通过发布插件完成。
+各接入方式的功能以对应工具和接口文档为准；红鸦发布助手每次将一篇图文同步到你选择的一个平台。
 
 ## 安装 Skill
 
@@ -285,7 +283,7 @@
 可以把下面这段发给你的 Agent：
 
 ```text
-请安装这个仓库里的 redya-xiaohongshu Skill：
+请安装这个仓库里的 redya-tuwen Skill：
 https://github.com/rnthking/redya-skills
 
 安装好后，帮我配置本地环境变量 REDYA_API_KEY 和 REDYA_BASE_URL。
@@ -296,9 +294,9 @@ REDYA_BASE_URL 使用 https://hy.ithinkai.cn。
 <summary><strong>手动安装到 Codex</strong></summary>
 
 ```bash
-mkdir -p ~/.codex/skills/redya-xiaohongshu
-curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-xiaohongshu/SKILL.md \
-  -o ~/.codex/skills/redya-xiaohongshu/SKILL.md
+mkdir -p ~/.agents/skills/redya-tuwen
+curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-tuwen/SKILL.md \
+  -o ~/.agents/skills/redya-tuwen/SKILL.md
 export REDYA_API_KEY='rk-你的key'
 export REDYA_BASE_URL='https://hy.ithinkai.cn'
 ```
@@ -309,22 +307,22 @@ export REDYA_BASE_URL='https://hy.ithinkai.cn'
 <summary><strong>手动安装到 Claude Code</strong></summary>
 
 ```bash
-mkdir -p ~/.claude/skills/redya-xiaohongshu
-curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-xiaohongshu/SKILL.md \
-  -o ~/.claude/skills/redya-xiaohongshu/SKILL.md
+mkdir -p ~/.claude/skills/redya-tuwen
+curl -fsSL https://raw.githubusercontent.com/rnthking/redya-skills/main/skill/redya-tuwen/SKILL.md \
+  -o ~/.claude/skills/redya-tuwen/SKILL.md
 export REDYA_API_KEY='rk-你的key'
 export REDYA_BASE_URL='https://hy.ithinkai.cn'
 ```
 
 </details>
 
-其他 Agent 请将 [SKILL.md](skill/redya-xiaohongshu/SKILL.md) 放入其支持的技能目录。希望通过 MCP 接入的客户端可查看 [MCP 文档](mcp/README.md)。
+其他 Agent 请将 [SKILL.md](skill/redya-tuwen/SKILL.md) 放入其支持的技能目录。希望通过 MCP 接入的客户端可查看 [MCP 文档](mcp/README.md)。
 
 ### 3. 生成你的第一篇图文
 
 安装后直接问「怎么用」，可以看到四种创作模式、敏感词检测和发布的七条示例。查看帮助无需 API Key。
 
-> 帮我写一篇「办公室绿植推荐」的小红书图文。先给我看标题、正文和每页大纲，确认后再生成图片。
+> 帮我写一篇「办公室绿植推荐」图文。先给我看标题、正文和每页大纲，确认后再生成图片。
 
 商品图文也可以直接说：
 
@@ -332,7 +330,7 @@ export REDYA_BASE_URL='https://hy.ithinkai.cn'
 
 ## 更多生成效果
 
-![红鸦精选案例：花茶、旅行、探店、商品、知识与学习图文](assets/readme/showcase.png)
+![红鸦精选案例中的茶饮、零食、家居和实况图文](assets/readme/showcase.jpg)
 
 **[打开红鸦，查看精选案例 →](https://hy.ithinkai.cn)**
 
